@@ -74,3 +74,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Variable domain store, constraint AST, propagation queue, search engine. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Implement finite integer domains and equality/inequality propagation; branch deterministically on smallest domain; trail changes and rollback. Report unsat only after complete search, unknown on budget exhaustion.
+
+### Executable acceptance workload
+Solve Sudoku-like tiny fixtures and compare exhaustive oracle; test contradictory constraints, rollback and budget limits.
+
+### Formal obligations
+Sound propagation, complete finite search within full bounds, rollback correctness. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Nodes/sec, propagations, solve latency and memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
