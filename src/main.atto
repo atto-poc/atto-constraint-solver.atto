@@ -1,22 +1,24 @@
+// Modernized to AttoLang canonical grammar (atto-spec 2026-12-22) + playground idioms.
+// Target: eventually compile+run; not yet compiler-verified.
 // Traverse the finite domain in lexicographic order, pruning the third
 // variable by solving the sum constraint once the first two are assigned.
 fnc solve(int total, int ceiling, int forbidden): Array<int> {
-  if ceiling < 0 || ceiling > 20 || total < 0 || total > ceiling * 3; do
-    return new Array<int>();
+  if ceiling < 0 || ceiling > 20 || total < 0 || total > ceiling * 3 then
+    return [];
   fi
   let int left = 0;
-  while left <= ceiling; do
+  while left <= ceiling {
     let int middle = left + 1;
-    while middle <= ceiling; do
+    while middle <= ceiling {
       val int right = total - left - middle;
-      if right > middle && right <= ceiling && left != forbidden && middle != forbidden && right != forbidden; do
+      if right > middle && right <= ceiling && left != forbidden && middle != forbidden && right != forbidden then
         return [left, middle, right];
       fi
       middle = middle + 1;
-    done
+    }
     left = left + 1;
-  done
-  return new Array<int>();
+  }
+  return [];
 }
 
 fnc exercise(): void {
@@ -32,13 +34,13 @@ fnc exercise(): void {
   check(outside.size == 0, "refuse oversized domain");
 }
 
-fnc check(bool condition, String scenario): void {
-  if !condition; do
-    rt fail(scenario);
+fnc check(bool condition, string scenario): void {
+  if !condition then
+    trap! scenario;
   fi
 }
 
 pub fnc main(): void {
   exercise();
-  stdio.stdout.println("PASS constraint-solver");
+  stdio.println("PASS constraint-solver");
 }
