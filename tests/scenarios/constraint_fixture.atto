@@ -14,9 +14,9 @@ fnc solve(int total, int ceiling): Array<int> {
       if right > middle && right <= ceiling do
         return [left, middle, right];
       fi
-      middle = middle + 1;
+      set middle <- middle + 1;
     done
-    left = left + 1;
+    set left <- left + 1;
   done
   return [];
 }
