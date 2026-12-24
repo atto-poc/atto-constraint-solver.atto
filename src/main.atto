@@ -3,21 +3,21 @@
 // Traverse the finite domain in lexicographic order, pruning the third
 // variable by solving the sum constraint once the first two are assigned.
 fnc solve(int total, int ceiling, int forbidden): Array<int> {
-  if ceiling < 0 || ceiling > 20 || total < 0 || total > ceiling * 3 then
+  if ceiling < 0 || ceiling > 20 || total < 0 || total > ceiling * 3 do
     return [];
   fi
   let int left = 0;
-  while left <= ceiling {
+  while left <= ceiling do
     let int middle = left + 1;
-    while middle <= ceiling {
+    while middle <= ceiling do
       val int right = total - left - middle;
-      if right > middle && right <= ceiling && left != forbidden && middle != forbidden && right != forbidden then
+      if right > middle && right <= ceiling && left != forbidden && middle != forbidden && right != forbidden do
         return [left, middle, right];
       fi
       middle = middle + 1;
-    }
+    done
     left = left + 1;
-  }
+  done
   return [];
 }
 
@@ -35,8 +35,8 @@ fnc exercise(): void {
 }
 
 fnc check(bool condition, string scenario): void {
-  if !condition then
-    trap! scenario;
+  if !condition do
+    throw! new Error(scenario);
   fi
 }
 

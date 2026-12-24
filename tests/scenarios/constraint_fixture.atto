@@ -3,27 +3,27 @@
 // Fixture scenario executed by the verification harness's guest arm.
 // Mirrors the finite-domain traversal used in src/main.atto.
 fnc solve(int total, int ceiling): Array<int> {
-  if ceiling < 0 || total < 0 then
+  if ceiling < 0 || total < 0 do
     return [];
   fi
   let int left = 0;
-  while left <= ceiling {
+  while left <= ceiling do
     let int middle = left + 1;
-    while middle <= ceiling {
+    while middle <= ceiling do
       val int right = total - left - middle;
-      if right > middle && right <= ceiling then
+      if right > middle && right <= ceiling do
         return [left, middle, right];
       fi
       middle = middle + 1;
-    }
+    done
     left = left + 1;
-  }
+  done
   return [];
 }
 
 pub fnc main(): void {
   val found = solve(9, 7);
-  if found.size == 3 && found.get(0) == 0 && found.get(1) == 2 && found.get(2) == 7 then
+  if found.size == 3 && found.get(0) == 0 && found.get(1) == 2 && found.get(2) == 7 do
     stdio.println("PASS constraint-fixture");
   else
     stdio.println("FAIL constraint-fixture");
