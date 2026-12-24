@@ -21,7 +21,34 @@ fnc solve(int total, int ceiling, int forbidden): Array<int> {
   return [];
 }
 
+// Count every strictly increasing triple in the domain summing to total,
+// honouring the forbidden value. Exhaustive, not just the first solution.
+fnc count_solutions(int total, int ceiling, int forbidden): int {
+  if ceiling < 0 || ceiling > 20 || total < 0 || total > ceiling * 3 do
+    return 0;
+  fi
+  let int count = 0;
+  let int left = 0;
+  while left <= ceiling do
+    let int middle = left + 1;
+    while middle <= ceiling do
+      val int right = total - left - middle;
+      if right > middle && right <= ceiling && left != forbidden &&
+        middle != forbidden && right != forbidden do
+        count = count + 1;
+      fi
+      middle = middle + 1;
+    done
+    left = left + 1;
+  done
+  return count;
+}
+
 fnc exercise(): void {
+  check(count_solutions(9, 7, -1) == 6, "six increasing triples sum to 9");
+  check(count_solutions(9, 7, 2) == 3, "forbidding 2 removes three solutions");
+  check(count_solutions(3, 2, -1) == 1, "only 0+1+2 sums to 3");
+  check(count_solutions(2, 7, -1) == 0, "no increasing triple sums to 2");
   val first = solve(9, 7, -1);
   check(first.size == 3 && first.get(0) == 0 && first.get(1) == 2 && first.get(2) == 7, "find lexicographically first solution");
   val tightened = solve(9, 7, 2);
