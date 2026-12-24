@@ -1,0 +1,77 @@
+// Design fixture, not a compiler claim.
+// Gap-fill coverage: optional-types, ifnot-unless, static-dispatch-overload,
+// tuple-spread-apply. Extends src/main.atto in the same dialect.
+import namespace stdio from std.io;
+
+// --- optional-types ---------------------------------------------------------
+// `Option<int>` result slots and omittable `int? timeout_ms` formals
+// (spec 27-optional-and-named-arguments): a plain int actual for an Option
+// slot is rejected; callers must supply Some(v) or None explicitly, and an
+// explicitly supplied None never triggers the declared default.
+fnc solve_first(int total, int ceiling): int {
+  let int left = 0;
+  while left <= ceiling do
+    let int middle = left + 1;
+    while middle <= ceiling do
+      val int right = total - left - middle;
+      if right > middle && right <= ceiling do
+        return left * 100 + middle * 10 + right;
+      fi
+      set middle <- middle + 1;
+    done
+    set left <- left + 1;
+  done
+  return -1;
+}
+
+fnc best_solution(int total, int ceiling, int? timeout_ms): Option<int> {
+  // ifnot / unless negate only the FIRST condition and evaluate it exactly
+  // once (ifnot-unless-v1); elif predicates stay positive.
+  ifnot total >= 0 do
+    return None;
+  fi
+  unless timeout_ms == Some(0) do
+    val int found = solve_first(total, ceiling);
+    if found >= 0 do
+      return Some(found);
+    fi
+  fi
+  return None;
+}
+
+// --- static-dispatch-overload -----------------------------------------------
+// Statically resolved overloads (spec 27-aot-overloads): the call plan is
+// picked by arity/type at build time under sealed closed-world AOT. No
+// runtime dispatch key, no reflection fallback; an ambiguous overload is a
+// compile-time error, not a later surprise.
+overload combine(int a, int b): int {
+  return a + b;
+}
+
+overload combine(int a, int b, int c): int {
+  return a + b + c;
+}
+
+overload combine(string label, int a, int b): int {
+  stdio.println(label);
+  return a + b;
+}
+
+// --- tuple-spread-apply ------------------------------------------------------
+// `.apply(product)` forwards a fixed Tuple positionally through compiler
+// intrinsic lowering; `...` is the longest-match spread token, preserved
+// against `..` / `..=` ranges and plain member access.
+fnc sum3(int a, int b, int c): int {
+  return a + b + c;
+}
+
+pub fnc gap_fill(): int {
+  val int total = sum3.apply((1, 2, 3));               // 6, positional spread
+  val Option<int> best = best_solution(6, 9, Some(250));
+  val int found = match best over
+    Some(v) => v,
+    None    => -1
+  fi;
+  val int labelled = combine("triple", 1, 2);          // static overload pick
+  return total + found + labelled;
+}
