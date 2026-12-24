@@ -14,9 +14,9 @@ fnc solve(int total, int ceiling, int forbidden): Array<int> {
       if right > middle && right <= ceiling && left != forbidden && middle != forbidden && right != forbidden do
         return [left, middle, right];
       fi
-      middle = middle + 1;
+      set middle <- middle + 1;
     done
-    left = left + 1;
+    set left <- left + 1;
   done
   return [];
 }
@@ -35,11 +35,11 @@ fnc count_solutions(int total, int ceiling, int forbidden): int {
       val int right = total - left - middle;
       if right > middle && right <= ceiling && left != forbidden &&
         middle != forbidden && right != forbidden do
-        count = count + 1;
+        set count <- count + 1;
       fi
-      middle = middle + 1;
+      set middle <- middle + 1;
     done
-    left = left + 1;
+    set left <- left + 1;
   done
   return count;
 }
